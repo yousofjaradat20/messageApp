@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable name="viewModel" type="com.example.chatmessenger.mvvm.ChatAppViewModel" />
+    </data>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:id="@+id/settingChatContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <androidx.appcompat.widget.Toolbar android:id="@+id/toolbarMain" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="#191970">
+                <ImageView android:id="@+id/settingBackBtn" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginEnd="10dp" android:src="@drawable/back" />
+            </androidx.appcompat.widget.Toolbar>
+
+            <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/settingUpdateImage" android:layout_width="160dp" android:layout_height="160dp" android:layout_gravity="center" android:layout_marginTop="30dp" android:layout_marginBottom="15dp" android:padding="15dp" android:src="@drawable/person" app:civ_border_color="#FE2C54" app:civ_border_width="1dp" />
+
+            <TextView android:id="@+id/titleText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="40dp" android:fontFamily="@font/nunito_bold" android:gravity="center" android:text="Update Your Profile" android:textSize="25sp" />
+
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="10dp" android:background="@android:color/transparent" app:boxBackgroundColor="@android:color/transparent">
+                <EditText android:id="@+id/settingUpdateName" android:layout_width="match_parent" android:layout_height="wrap_content" android:ems="10" android:fontFamily="@font/nunito_bold" android:hint="Name" android:inputType="textCapWords" android:maxLength="25" android:text="@={viewModel.name}" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button android:id="@+id/settingUpdateButton" android:layout_width="150dp" android:layout_height="60dp" android:layout_gravity="center" android:layout_marginTop="20dp" android:backgroundTint="#191970" android:fontFamily="@font/nunito_bold" android:text="Update" android:textSize="16sp" />
+        </LinearLayout>
+    </ScrollView>
+</layout>
